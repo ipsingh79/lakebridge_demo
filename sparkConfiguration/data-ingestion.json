@@ -1,0 +1,23 @@
+{
+	"name": "data-ingestion",
+	"properties": {
+		"configs": {
+			"//": "Visualize the data by rendering charts",
+			"//Create": "a new StormEvents table",
+			".create": "table StormEvents (StartTime: datetime, EndTime: datetime, EpisodeId: int, EventId: int, State: string, EventType: string, InjuriesDirect: int, InjuriesIndirect: int, DeathsDirect: int, DeathsIndirect: int, DamageProperty: int, DamageCrops: int, Source: string, BeginLocation: string, EndLocation: string, BeginLat: real, BeginLon: real, EndLat: real, EndLon: real, EpisodeNarrative: string, EventNarrative: string, StormSummary: dynamic)",
+			"//Run": "the following query to view 100 records of the ingested sample data",
+			".ingest": "into table StormEvents 'https://kustosamplefiles.blob.core.windows.net/samplefiles/StormEvents.csv?sv=2019-12-12&ss=b&srt=o&sp=r&se=2022-09-05T02:23:52Z&st=2020-09-04T18:23:52Z&spr=https&sig=VrOfQMT1gUrHltJ8uhjYcCequEcfhjyyMX%2FSc3xsCy4%3D' with (ignoreFirstRecord=true)",
+			"|": "render piechart"
+		},
+		"created": "2026-02-05T11:14:16.34Z",
+		"createdBy": "sardar.i.singh@avanade.com",
+		"configMergeRule": {
+			"artifact.currentOperation.//": "replace",
+			"artifact.currentOperation.//Create": "replace",
+			"artifact.currentOperation..create": "replace",
+			"artifact.currentOperation.//Run": "replace",
+			"artifact.currentOperation..ingest": "replace",
+			"artifact.currentOperation.|": "replace"
+		}
+	}
+}

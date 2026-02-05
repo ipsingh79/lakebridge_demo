@@ -1,0 +1,17 @@
+{
+	"name": "SQL script 2",
+	"properties": {
+		"content": {
+			"query": "--CREATE VIEW  tweet_agg\n--as \nSELECT FORMAT(tweet_timestamp, 'yyyy-MM') as tweet_month \n    ,name\n    ,count(*) as tweet_count\nFROM [lake_db].[dbo].[tweet_summary] t\nGROUP BY FORMAT(tweet_timestamp, 'yyyy-MM'),name\n;\n--ORDER BY name,FORMAT(tweet_timestamp, 'yyyy-MM');\n--WITH (LOCATION = 'lake_db/tweet_agg/', DATA_SOURCE=ls_lakebridge_adls, FILE_FORMAT=SynapseParquetFormat )\n\n",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "lake_db",
+				"poolName": "Built-in"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}

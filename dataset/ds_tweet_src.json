@@ -1,0 +1,25 @@
+{
+	"name": "ds_tweet_src",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_lakebridge_adls",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "BrigitMurtaughTweets.csv",
+				"folderPath": "tweets",
+				"fileSystem": "lakebridgesynapsefs"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": false,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

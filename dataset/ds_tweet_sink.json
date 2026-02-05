@@ -1,0 +1,25 @@
+{
+	"name": "ds_tweet_sink",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_lakebridge_adls",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "tweet",
+				"folderPath": "sink",
+				"fileSystem": "lakebridgesynapsefs"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,25 @@
+{
+	"name": "lake_db",
+	"properties": {
+		"Name": "lake_db",
+		"EntityType": "DATABASE",
+		"Origin": {
+			"Type": "SPARK"
+		},
+		"Properties": {
+			"IsSyMSCDMDatabase": true
+		},
+		"Source": {
+			"Provider": "ADLS",
+			"Location": "abfss://lakebridgesynapsefs@lakebridgesynapseadls.dfs.core.windows.net/lake_db",
+			"Properties": {
+				"FormatType": "csv",
+				"LinkedServiceName": "lakebridge-migration-WorkspaceDefaultStorage"
+			}
+		},
+		"PublishStatus": "PUBLISHED",
+		"ObjectVersion": 2,
+		"ObjectId": "b1d4090f-ab3a-499d-bb6d-0ef9e8b5580d"
+	},
+	"type": "DATABASE"
+}

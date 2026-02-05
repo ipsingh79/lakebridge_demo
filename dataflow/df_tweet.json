@@ -1,0 +1,66 @@
+{
+	"name": "df_tweet",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_tweet_src",
+						"type": "DatasetReference"
+					},
+					"name": "tweet"
+				}
+			],
+			"sinks": [
+				{
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedDateFormat"
+				},
+				{
+					"name": "selectColumns"
+				},
+				{
+					"name": "derivedDatetime"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          date as string,",
+				"          time as string,",
+				"          name as string,",
+				"          tweet as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     limit: 100,",
+				"     ignoreNoFilesFound: false) ~> tweet",
+				"tweet derive(dateformat = toString(toDate(date,\"dd/MM/yyyy\"))) ~> derivedDateFormat",
+				"derivedDatetime select(mapColumn(",
+				"          tweet_timestamp,",
+				"          name,",
+				"          tweet",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectColumns",
+				"derivedDateFormat derive(tweet_timestamp = toTimestamp(concat(dateformat,\" \", time, \":00\"))) ~> derivedDatetime",
+				"selectColumns sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     store: 'synapse',",
+				"     databaseType: 'spark',",
+				"     format: 'table',",
+				"     database: 'lake_db',",
+				"     tableName: (\"tweet_summary\"),",
+				"     mapColumn(",
+				"          tweet_timestamp,",
+				"          name,",
+				"          tweet",
+				"     )) ~> sink1"
+			]
+		}
+	}
+}

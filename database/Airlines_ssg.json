@@ -1,0 +1,27 @@
+{
+	"name": "Airlines_ssg",
+	"properties": {
+		"Name": "Airlines_ssg",
+		"EntityType": "DATABASE",
+		"Description": "",
+		"Origin": {
+			"Type": "SPARK"
+		},
+		"Properties": {
+			"DerivedModelDBInfo": "{\"ModelDirectives\":{\"BaseModel\":{\"Name\":\"Airlines\",\"Version\":\"1.3.0\"}}}",
+			"IsSyMSCDMDatabase": true
+		},
+		"Source": {
+			"Provider": "ADLS",
+			"Location": "abfss://lakebridgesynapsefs@lakebridgesynapseadls.dfs.core.windows.net/Airlines_ssg",
+			"Properties": {
+				"FormatType": "csv",
+				"LinkedServiceName": "lakebridge-migration-WorkspaceDefaultStorage"
+			}
+		},
+		"PublishStatus": "PUBLISHED",
+		"ObjectVersion": 1,
+		"ObjectId": "a3686135-6243-4181-bbc2-1da23df9c12a"
+	},
+	"type": "DATABASE"
+}
